@@ -1,45 +1,50 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { useState } from 'react';
+import { TextInput, View } from 'react-native';
 import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+  KeyboardAvoidingView,
+  KeyboardProvider,
+} from 'react-native-keyboard-controller';
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  const [isFocused, setIsFocused] = useState(false);
+
+  const onFocus = () => {
+    setTimeout(() => {
+      setIsFocused(true);
+    }, 0);
+  };
+
+  const onBlur = () => {
+    setTimeout(() => {
+      setIsFocused(false);
+    }, 0);
+  };
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <KeyboardProvider>
+      <KeyboardAvoidingView
+        behavior="translate-with-padding"
+        style={{ flex: 1 }}
+      >
+        <View style={{ flex: 1, backgroundColor: 'red' }} />
+        <View style={{ flexDirection: 'row' }}>
+          <TextInput
+            style={{
+              padding: 12,
+              borderWidth: 1,
+              borderColor: 'black',
+              flex: 1,
+            }}
+            onFocus={onFocus}
+            onBlur={onBlur}
+          />
+          {isFocused ? (
+            <View style={{ width: 50, height: 50, backgroundColor: 'green' }} />
+          ) : null}
+        </View>
+      </KeyboardAvoidingView>
+    </KeyboardProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
